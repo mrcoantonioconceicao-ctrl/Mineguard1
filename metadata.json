@@ -1,0 +1,6 @@
+{
+  "name": "MineGuard 24/7 - Mining Orchestration Platform",
+  "description": "Plataforma pessoal e autônoma de monitoramento, controle e orquestração de mineração 24/7 com DDD, SOA, BPMN e resiliência.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

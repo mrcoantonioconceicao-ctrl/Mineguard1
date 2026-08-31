@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mineguard-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mineguard_247_orchestrator
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-"8984894525:AAF6vd05txSOIMEO2k-BnUmDOPEJ6X_Fluw"}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-"8177039639"}
+      - UNMINEABLE_XLM_ADDRESS=${UNMINEABLE_XLM_ADDRESS:-"GAIRXK5H4CXLIVEK6XNUNK4X22WF2PHZU45ZPJAMWKCFJHJWYXWKVZ42"}
+      - UNMINEABLE_REFERRAL=${UNMINEABLE_REFERRAL:-"53vy-45p3"}
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8080/health').read()\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    resources:
+      limits:
+        cpus: '1.0'
+        memory: 512M
